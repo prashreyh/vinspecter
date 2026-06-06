@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      margin: 0;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #1a73e8;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: left;
+    }
+
+    #toggle-inspect {
+      background-color: #1a73e8;
+      color: white;
+      text-align: center;
+    }
+
+    #toggle-inspect.active {
+      background-color: #d93025;
+    }
+
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5f6368;
+      margin: 18px 0 8px 0;
+      font-weight: 700;
+    }
+
+    .feature-btn {
+      background-color: #ffffff;
+      color: #3c4043;
+      border: 1px solid #dadce0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-btn:disabled {
+      background-color: #f1f3f4;
+      color: #9aa0a6;
+      cursor: not-allowed;
+      border-color: #e8eaed;
+      box-shadow: none;
+    }
+
+    .feature-btn:not(:disabled):hover {
+      background-color: #f8f9fa;
+      border-color: #1a73e8;
+    }
+
+    #clear-btn {
+      background-color: #e8eaed;
+      color: #3c4043;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    #clear-btn:hover {
+      background-color: #dadce0;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #5f6368;
+      margin-bottom: 15px;
+      font-style: italic;
+      min-height: 32px;
+    }
+
+    /* Spacing Metrics Panel Styles */
+    .metrics-panel {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 10px;
+      font-family: monospace;
+      font-size: 12px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .metric-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .m-label {
+      font-weight: bold;
+    }
+
+    .m-val-orange {
+      color: #e07a1b;
+      font-weight: bold;
+    }
+
+    .m-val-green {
+      color: #128807;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>🔍 Visual Inspector</h2>
+  <button id="toggle-inspect" class="btn">Target Element (Off)</button>
+  <div id="status-text" class="status">Click "Target Element" to begin selecting.</div>
+
+  <hr style="border: 0; border-top: 1px solid #e8eaed; margin: 15px 0;">
+
+  <div class="section-title">✨ Subtree Utilities (Deep Scan)</div>
+  <button id="btn-typo" class="btn feature-btn" disabled>▶ 1. Typography Inspector</button>
+  <button id="btn-color" class="btn feature-btn" disabled>▶ 2. Color Inspector</button>
+  <button id="clear-btn" class="btn">Clear All Highlights</button>
+
+  <div class="section-title">🎯 Single Tag Utilities (Isolated)</div>
+  <button id="btn-spacing" class="btn feature-btn">▶ 3. Live Spacing Mode (OFF)</button>
+
+  <div id="spacing-metrics" class="metrics-panel">
+    <div class="metric-row">
+      <span class="m-label">↕ Margin (Top/Bot):</span>
+      <span id="margin-tb" class="m-val-orange">0px / 0px</span>
+    </div>
+    <div class="metric-row">
+      <span class="m-label">↔ Margin (Lft/Rgt):</span>
+      <span id="margin-lr" class="m-val-orange">0px / 0px</span>
+    </div>
+    <div style="border-top: 1px dashed #e8eaed; margin: 6px 0;"></div>
+    <div class="metric-row">
+      <span class="m-label">↕ Padding (Top/Bot):</span>
+      <span id="padding-tb" class="m-val-green">0px / 0px</span>
+    </div>
+    <div class="metric-row">
+      <span class="m-label">↔ Padding (Lft/Rgt):</span>
+      <span id="padding-lr" class="m-val-green">0px / 0px</span>
+    </div>
+  </div>
+
+
+  <script src="sidepanel.js"></script>
+</body>
+
+</html>
